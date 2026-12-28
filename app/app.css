@@ -1,0 +1,96 @@
+/* Nova. The start page is a horizon: your homepage is the sun, the address bar sits on the waterline. */
+@font-face { font-family: Bricolage; src: url("../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+
+/* Design tokens: change the look here */
+:root {
+  color-scheme: light;
+  --sky: #CFE3E1; --sea: #F3F8F7; --panel: #FFFFFF; --ink: #0F3A40; --soft: #46666A;
+  --line: #C3D6D4; --disc: #D9E8E6; --sun: #F2C14E; --on-sun: #1D2B2C; --go: #C93F2C; --on-go: #FFFFFF; --bad: #B3301F;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --sky: #17474E; --sea: #0B262B; --panel: #143840; --ink: #EAF4F2; --soft: #A5C2C1;
+  --line: #2A535A; --disc: #1B4750; --sun: #EDB63F; --on-sun: #1D2B2C; --go: #FF8371; --on-go: #2A0B06; --bad: #FFA496;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) {
+  color-scheme: dark;
+  --sky: #17474E; --sea: #0B262B; --panel: #143840; --ink: #EAF4F2; --soft: #A5C2C1;
+  --line: #2A535A; --disc: #1B4750; --sun: #EDB63F; --on-sun: #1D2B2C; --go: #FF8371; --on-go: #2A0B06; --bad: #FFA496;
+} }
+
+* { box-sizing: border-box; }
+html { background: var(--sky); -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100dvh; background: var(--sea); color: var(--ink); font: 400 1rem/1.45 Bricolage, system-ui, sans-serif; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; } ul { list-style: none; }
+button, input, select { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Sky and sun */
+.sky { background: var(--sky); height: calc(336px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); position: relative; overflow: hidden; }
+.sky header { display: flex; align-items: center; justify-content: space-between; max-width: 620px; margin: auto; padding: 10px 20px; }
+h1 { font-size: 1.5rem; font-weight: 750; letter-spacing: -.03em; }
+#about { min-height: 44px; font-size: .9rem; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; }
+#sun { position: absolute; left: 50%; bottom: -74px; translate: -50% 0; }
+.sun { width: 320px; height: 320px; border-radius: 50%; background: var(--sun); color: var(--on-sun); display: flex; flex-direction: column; align-items: center; padding: 38px 40px 0; transition: scale .25s cubic-bezier(.2, .9, .3, 1); }
+.sun:active { scale: .97; }
+.mark { width: 42px; fill: var(--on-sun); }
+.sun-name { font-size: 2.6rem; line-height: 1.1; font-weight: 700; letter-spacing: -.045em; margin-top: 4px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sun-go { margin-top: 12px; padding: 10px 20px; border-radius: 99px; background: var(--on-sun); color: #FFF; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Address bar on the waterline */
+#address { position: relative; z-index: 1; display: flex; width: min(580px, 100% - 32px); margin: -30px auto 0; padding: 6px; background: var(--panel); border-radius: 18px; box-shadow: 0 10px 28px -12px rgb(4 40 46 / .5); }
+#address:focus-within { outline: 3px solid var(--go); }
+#q { flex: 1; min-width: 0; height: 48px; border: 0; background: none; padding: 0 12px; font-size: 1.06rem; outline: none; }
+::placeholder { color: var(--soft); opacity: 1; }
+#address button { padding: 0 20px; border-radius: 13px; background: var(--go); color: var(--on-go); font-weight: 700; }
+
+/* Below the horizon */
+.sea { max-width: 620px; margin: auto; padding: 26px 20px calc(110px + env(safe-area-inset-bottom)); display: grid; gap: 24px; }
+.head { display: flex; justify-content: space-between; align-items: center; }
+.head h2 { font-size: 1.12rem; font-weight: 700; letter-spacing: -.01em; }
+.head button { min-height: 44px; padding: 0 4px; color: var(--soft); font-weight: 600; }
+#shortcuts { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 12px 8px; }
+#shortcuts li { position: relative; }
+.tile { width: 100%; padding: 0; display: grid; justify-items: center; gap: 6px; }
+.disc { width: 58px; height: 58px; border-radius: 50%; background: var(--disc); display: grid; place-items: center; font-size: 1.5rem; font-weight: 650; }
+.tile:active .disc { scale: .94; }
+.add .disc { background: none; border: 1.5px dashed var(--soft); }
+.name { font-size: .84rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge { position: absolute; top: -12px; right: -6px; width: 44px; height: 44px; padding: 10px; }
+.badge .icon { width: 24px; padding: 4px; border-radius: 50%; background: var(--go); stroke: var(--on-go); stroke-width: 3; }
+.rows li { display: flex; align-items: center; gap: 4px; border-bottom: 1px solid var(--line); }
+.rows li:last-child { border: 0; }
+.row { flex: 1; min-width: 0; min-height: 56px; padding: 6px 0; text-align: left; display: grid; align-content: center; }
+.row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row-title { font-weight: 600; } .row-host { font-size: .86rem; color: var(--soft); }
+.rows .empty { padding: 14px 0; color: var(--soft); }
+
+/* Controls */
+#bar { position: fixed; inset: auto 0 0; background: var(--panel); border-top: 1px solid var(--line); display: flex; justify-content: center; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
+#bar button { flex: 1; max-width: 110px; min-height: 56px; padding: 4px 0; display: grid; justify-items: center; align-content: center; font-size: .78rem; font-weight: 600; position: relative; }
+#bar .soon { color: var(--soft); } #bar .soon .icon { opacity: .5; }
+#bar small { position: absolute; top: 0; right: 6%; font-size: .66rem; padding: 0 5px; border-radius: 6px; background: var(--disc); color: var(--ink); }
+
+/* Sheets */
+dialog { border: 0; margin: auto auto 0; width: min(620px, 100%); max-width: none; max-height: 86dvh; overflow: auto; border-radius: 26px 26px 0 0; background: var(--panel); color: var(--ink); padding: 14px 20px calc(24px + env(safe-area-inset-bottom)); }
+dialog::backdrop { background: rgb(4 30 35 / .55); }
+dialog[open] { animation: rise .28s cubic-bezier(.2, .9, .3, 1); }
+@keyframes rise { from { translate: 0 40px; opacity: 0; } }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.sheet-head h2 { font-size: 1.5rem; letter-spacing: -.03em; }
+.x { width: 44px; height: 44px; padding: 10px; margin-right: -10px; }
+dialog p { color: var(--soft); } dialog p + p { margin-top: 10px; }
+.fields { display: grid; gap: 8px; } .fields label, .fields h3 { font-size: 1rem; font-weight: 650; margin-top: 8px; }
+.fields input, .fields select, dialog input[type=search] { width: 100%; height: 50px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--sea); }
+.main { width: 100%; min-height: 52px; margin-top: 12px; border-radius: 14px; background: var(--ink); color: var(--panel); font-weight: 650; }
+.plain { min-height: 44px; padding: 0; text-align: left; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.small { min-height: 44px; padding: 0 8px; font-size: .9rem; font-weight: 600; color: var(--soft); }
+.error { color: var(--bad); } .error:empty { display: none; }
+.switch { display: flex; gap: 20px; margin-bottom: 10px; } .switch button { min-height: 44px; padding: 0; font-weight: 600; color: var(--soft); border-bottom: 3px solid transparent; }
+.switch [aria-pressed=true] { color: var(--ink); border-color: var(--go); }
+#toast { position: fixed; inset: auto 16px calc(92px + env(safe-area-inset-bottom)); margin: 0 auto; border: 0; width: fit-content; max-width: 580px; padding: 12px 18px; border-radius: 14px; background: var(--ink); color: var(--panel); font-weight: 550; box-shadow: 0 0 0 1px var(--panel); }
+@media (prefers-reduced-motion: reduce) { *, dialog[open] { animation: none; transition: none; } }
