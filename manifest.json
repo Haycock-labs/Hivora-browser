@@ -1,0 +1,11 @@
+{
+  "name": "Nova (working title)",
+  "short_name": "Nova",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#CFE3E1",
+  "theme_color": "#CFE3E1",
+  "lang": "en-GB",
+  "icons": [{ "src": "assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

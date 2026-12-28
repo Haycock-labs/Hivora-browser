@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#CFE3E1">
+<meta name="robots" content="noindex">
+<title>Nova</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app/app.css">
+<script type="module" src="app/app.js"></script>
+</head>
+<body>
+<main id="home">
+  <section class="sky">
+    <header><h1>Nova</h1><button type="button" id="about">Web preview</button></header>
+    <div id="sun"></div>
+  </section>
+  <form id="address" role="search" autocomplete="off">
+    <label class="sr" for="q">Search or enter a web address</label>
+    <input id="q" type="text" inputmode="url" enterkeyhint="go" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Search or type an address">
+    <button type="submit">Go</button>
+  </form>
+  <div class="sea">
+    <section aria-labelledby="sc-h"><div class="head"><h2 id="sc-h">Shortcuts</h2><button type="button" id="edit" aria-pressed="false">Edit</button></div><ul id="shortcuts"></ul></section>
+    <section aria-labelledby="re-h"><div class="head"><h2 id="re-h">Recently visited</h2><button type="button" id="all-history">See all</button></div><ul id="recent" class="rows"></ul></section>
+  </div>
+</main>
+<nav id="bar" aria-label="Browser controls"></nav>
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+<div id="toast" popover="manual" role="status" aria-live="polite"></div>
+<noscript>Nova needs JavaScript to run. Turn it on in your browser settings.</noscript>
+</body>
+</html>
