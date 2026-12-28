@@ -18,12 +18,15 @@ const store = {
 };
 let editing = false;
 let toastTimer;
+const toastBox = $('toast'); // kept, because it moves into the open sheet and back
 
 function toast(text) {
-  const t = $('toast'); // a popover, so it shows above an open sheet
-  if (t.matches(':popover-open')) t.hidePopover();
+  const t = toastBox; // a popover, so it shows on top; inside the sheet, so screen readers still announce it
+  const place = $('sheet').open ? $('sheet') : document.body;
+  if (t.isConnected && t.matches(':popover-open')) t.hidePopover();
+  place.append(t);
   t.showPopover(); t.textContent = text;
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidePopover(), 3500);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { if (t.isConnected && t.matches(':popover-open')) t.hidePopover(); }, 3500);
 }
 function open(url, title) {
   store.set('history', lists.visit(store.get('history'), { url, title }, Date.now()));
